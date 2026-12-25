@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Studio | Online Exam</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <span class="logo">E</span> Exam Studio
+        </div>
+        <span class="header-note">Web Development Practice</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Start Screen -->
+
+        <section id="startScreen" class="card start-card">
+
+            <p class="eyebrow">PRACTICE EXAM</p>
+
+            <h1>Ready to test your skills?</h1>
+
+            <p class="muted">
+                Challenge yourself with an interactive web development exam.
+            </p>
+
+            <div class="features">
+                <div>
+                    <strong id="questionTotal">15</strong>
+                    <span>Questions</span>
+                </div>
+                <div>
+                    <strong>60 min</strong>
+                    <span>Time limit</span>
+                </div>
+                <div>
+                    <strong>60%</strong>
+                    <span>Passing score</span>
+                </div>
+            </div>
+
+            <label for="studentName">Your name</label>
+
+            <input
+                id="studentName"
+                type="text"
+                placeholder="Enter your name"
+                maxlength="50"
+                autocomplete="given-name"
+            >
+
+            <label for="examTopic">Choose a subject</label>
+
+            <select id="examTopic">
+                <option value="all">HTML, CSS & JavaScript</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+            </select>
+
+            <button id="startBtn" class="primary wide">
+                Start exam →
+            </button>
+
+            <p id="lastResult" class="muted small" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Exam Screen -->
+
+        <section id="examScreen" hidden>
+
+            <div class="exam-heading">
+
+                <div>
+                    <p class="eyebrow" id="examLabel">PRACTICE EXAM</p>
+                    <h1 id="greeting"></h1>
+                </div>
+
+                <div class="timer" id="timer" aria-label="Time remaining">
+                    60:00
+                </div>
+
+            </div>
+
+            <div class="exam-grid">
+
+                <article class="card question-card">
+
+                    <div class="progress-label">
+                        <span id="questionCounter"></span>
+                        <span id="progressText"></span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+
+                    <p id="topicLabel" class="eyebrow"></p>
+
+                    <h2 id="questionText" tabindex="-1"></h2>
+
+                    <div
+                        id="options"
+                        class="options"
+                        role="group"
+                        aria-label="Answer choices"
+                    ></div>
+
+                    <div class="actions">
+
+                        <button id="prevBtn" class="secondary">
+                            ← Previous
+                        </button>
+
+                        <button id="nextBtn" class="primary">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <aside class="card navigator">
+
+                    <h2>Questions</h2>
+
+                    <p class="muted small">
+                        Jump to any question.
+                    </p>
+
+                    <div id="questionNav" class="question-nav"></div>
+
+                    <div class="legend">
+                        <span>
+                            <i class="answered"></i> Answered
+                        </span>
+                        <span>
+                            <i></i> Unanswered
+                        </span>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <p id="answeredCount" class="muted small"></p>
+
+                    <button id="submitBtn" class="primary wide">
+                        Submit exam
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- Result Screen -->
+
+        <section id="resultScreen" hidden>
+
+            <article class="card result-card">
+
+                <p class="eyebrow">YOUR RESULT</p>
+
+                <div id="scoreCircle" class="score-circle">
+                    <strong id="scorePercent"></strong>
+                    <span>Score</span>
+                </div>
+
+                <h1 id="resultTitle"></h1>
+
+                <p id="resultMessage" class="muted"></p>
+
+                <div class="features">
+
+                    <div>
+                        <strong id="correctCount"></strong>
+                        <span>Correct</span>
+                    </div>
+
+                    <div>
+                        <strong id="wrongCount"></strong>
+                        <span>Incorrect</span>
+                    </div>
+
+                    <div>
+                        <strong id="skippedCount"></strong>
+                        <span>Unanswered</span>
+                    </div>
+
+                </div>
+
+                <div class="actions centered">
+
+                    <button id="restartBtn" class="secondary">
+                        Try again
+                    </button>
+
+                    <button
+                        id="reviewBtn"
+                        class="primary"
+                        aria-expanded="false"
+                        aria-controls="reviewPanel"
+                    >
+                        Review answers
+                    </button>
+
+                </div>
+
+            </article>
+
+            <section id="reviewPanel" class="review-panel" hidden>
+
+                <h2>Answer review</h2>
+
+                <div id="reviewList"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Exam Studio · Built with HTML, CSS & JavaScript
+    </footer>
+
+</body>
+</html>
